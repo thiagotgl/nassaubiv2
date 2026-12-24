@@ -251,7 +251,7 @@ setPorGrupo(grpData);
       <div style={wrapperStyle}>
         <CabecalhoPagina
           titulo="Painel Financeiro — ImagemCor"
-          periodoTexto={`${format(new Date(periodo.inicio), 'dd/MM/yyyy', { locale: ptBR })} até ${format(new Date(periodo.fim), 'dd/MM/yyyy', { locale: ptBR })}`}
+          periodoTexto={`${format(new Date(`${periodo.inicio}T00:00:00`), 'dd/MM/yyyy', { locale: ptBR })} até ${format(new Date(`${periodo.fim}T00:00:00`), 'dd/MM/yyyy', { locale: ptBR })}`}
         />
 
         {erro && <p style={{ fontSize: '13px', color: cores.erro }}>{erro}</p>}
