@@ -29,18 +29,9 @@ export default function PainelDescontos({ periodo, consultaId }: PainelProps) {
     { convenio: string; faturado: number; desconto: number; liquido: number }[]
   >([]);
 
-  const baseUrl =
-    'https://apis.biodataweb.net/ImagemCor544/biodata/dashboard/grafico';
-
+  // Consulta pelo servidor do BI, que repassa os dados do Biodata.
   function montarUrl(dataInicio: string, dataFim: string) {
-    return (
-      baseUrl +
-      '?target_url=null' +
-      '&procedure=spBIListaDescontoDtAtende' +
-      '&parametros=%40DATAINICIO,%40DATAFIM,%40UNIDADE' +
-      `&valores=${dataInicio},${dataFim},_,` +
-      '&idSAC=544'
-    );
+    return `/api/descontos?inicio=${dataInicio}&fim=${dataFim}`;
   }
 
   const carregar = async () => {
