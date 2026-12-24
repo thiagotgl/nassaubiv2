@@ -70,9 +70,6 @@ export default function PainelFinanceiro({ periodo, consultaId }: PainelProps) {
 
 
 
-  const baseUrl =
-    'https://apis.biodataweb.net/ImagemCor544/biodata/dashboard/grafico';
-
   async function carregarDados() {
     try {
       setLoading(true);
@@ -80,7 +77,7 @@ export default function PainelFinanceiro({ periodo, consultaId }: PainelProps) {
 
  // NOVA CONSULTA - lista de atendimentos
 const url =
-`${baseUrl}?idSAC=544&procedure=usp_BI_FaturaAtendimento&parametros=%40DATAINICIO,%40DATAFIM&valores=${periodo.inicio},${periodo.fim}`;
+`/api/financeiro?inicio=${periodo.inicio}&fim=${periodo.fim}`;
 
 const res = await fetch(url);
 
